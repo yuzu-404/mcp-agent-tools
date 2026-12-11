@@ -1,3 +1,6 @@
+import sys
+from pathlib import Path
+
 import asyncio
 import json
 import os
@@ -6,6 +9,10 @@ import streamlit as st
 from dotenv import load_dotenv
 from openai import AsyncOpenAI, OpenAIError
 from openai.types.chat import ChatCompletionToolParam
+
+project_root = str(Path(__file__).resolve().parents[1])
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
 
 from src.client.agent_loop import _call_tool, run_agent
 from src.client.mcp_client import PROJECT_ROOT, connect_to_server
