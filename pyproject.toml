@@ -1,0 +1,29 @@
+[project]
+name = "mcp-agent-tools"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Tee", email = "xerox4031@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "fastapi>=0.167.0",
+    "httpx>=0.29.0",
+    "mcp[cli]>=1,<2",
+    "openai>=3.66.0",
+    "pydantic>=2.14.4",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "python-dotenv>=1.2.4",
+    "streamlit>=1.68.0",
+    "uvicorn>=0.56.0",
+]
+
+[project.scripts]
+mcp-agent-tools = "mcp_agent_tools:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
