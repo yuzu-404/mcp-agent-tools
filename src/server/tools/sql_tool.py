@@ -4,6 +4,8 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 from time import monotonic
+from sqlglot import exp, parse_one
+from sqlglot.errors import ParseError
 
 DB_PATH = Path(__file__).resolve().parents[3] / "data" / "enterprise_ops.db"
 TABLES = {"customers", "products", "inventory", "orders"}
@@ -49,6 +51,13 @@ def query_database(sql_query: str) -> str:
         or "\x00" in query
         or not re.match(r"SELECT\b", query, re.IGNORECASE)
     ):
+        return json.dumps({"error": "Provide one SELECT statement."})
+    try:
+        statement = parse_one(query, read="sqlite")
+    except ParseError:
+        return json.dumps({"error": "Invalid SQL statement."})
+
+    if not isinstance(statement, exp.Select):
         return json.dumps({"error": "Provide one SELECT statement."})
 
     try:

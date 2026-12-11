@@ -109,6 +109,6 @@ After the edits, VS Code showed zero problems. The local math example returned 2
 
 ### Scope
 
-The SQL tool uses a single-SELECT input check, a SQLite authorizer, and a read-only connection with `mode=ro`. The SQLite authorizer enforces the allowed operations and table access. There is no separate SQL AST validator.
+After reviewing the rubric, I added SQLGlot to parse each candidate query using the SQLite dialect and verify that its AST root is a SELECT. The SQL tool still uses a single-statement check, SQLite’s authorizer, and a read-only connection with mode=ro. I added a test for malformed SQL and reran the full suite. All 15 tests passed.
 
 The math tool uses Python's AST visitor with an allowlist of operators and functions. The checks in this log were manual terminal checks and local stubs. The automated pytest suite is covered in a later assignment step.

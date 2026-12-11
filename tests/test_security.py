@@ -39,3 +39,7 @@ def test_math_rejects_unsupported_expressions(expression):
     result = json.loads(calculate_expression(expression))
     assert "error" in result
     assert json.loads(calculate_expression("2 + 2")) == {"result": 4}
+
+def test_sql_rejects_malformed_select():
+    result = json.loads(query_database("SELECT ("))
+    assert result == {"error": "Invalid SQL statement."}

@@ -90,7 +90,7 @@ The sidebar workbench sends predefined inputs directly to the MCP tools. The tes
 | `sum([1, 2])` | Rejected with “Invalid or unsupported math expression.” |
 | `(1).real` | Rejected because attribute access is outside the math allowlist |
 
-The full local suite passed **14 tests**, covering tool behavior, MCP discovery, a chained SQL-to-math workflow, and security rejections. Weather HTTP responses and model responses are mocked in the automated tests. The hosted demo was also verified with all three tools in one live run.
+The full local suite passed **15 tests**, covering tool behavior, MCP discovery, a chained SQL-to-math workflow, and security rejections. Weather HTTP responses and model responses are mocked in the automated tests. The hosted demo was also verified with all three tools in one live run.
 
 ## AI audit summary
 
